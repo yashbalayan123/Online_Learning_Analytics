@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Learning Analytics Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">EdTech Analytics Studio</p>
+          <h1>Understand how learners actually spend their study time.</h1>
+          <p class="hero-text">
+            Track live sessions, review focus patterns, and turn raw learning time into useful academic insights.
+          </p>
+          <div class="hero-actions">
+            <a href="#workspace" class="button button-primary">Open Workspace</a>
+            <a href="/docs" class="button button-secondary">API Docs</a>
+          </div>
+        </div>
+        <div class="hero-panel">
+          <div class="signal-card">
+            <span class="signal-label">Peak focus window</span>
+            <strong>7:00 PM - 9:00 PM</strong>
+            <p>Evening sessions are currently producing your highest sustained study time.</p>
+          </div>
+          <div class="signal-grid">
+            <article>
+              <span>Study streak</span>
+              <strong id="hero-streak">0 days</strong>
+            </article>
+            <article>
+              <span>Top topic</span>
+              <strong id="hero-topic">No data</strong>
+            </article>
+          </div>
+        </div>
+      </header>
+
+      <main id="workspace" class="workspace">
+        <section class="panel panel-form">
+          <div class="section-heading">
+            <p class="eyebrow">Learner Setup</p>
+            <h2>Create a learner profile</h2>
+          </div>
+          <form id="user-form" class="stack">
+            <label>
+              <span>Name</span>
+              <input id="user-name" type="text" placeholder="Aarav Sharma" required />
+            </label>
+            <label>
+              <span>Email</span>
+              <input id="user-email" type="email" placeholder="aarav@example.com" required />
+            </label>
+            <button type="submit" class="button button-primary">Create User</button>
+          </form>
+        </section>
+
+        <section class="panel panel-form">
+          <div class="section-heading">
+            <p class="eyebrow">Session Tracking</p>
+            <h2>Capture a learning session</h2>
+          </div>
+          <form id="session-form" class="stack">
+            <label>
+              <span>Learner</span>
+              <select id="session-user" required>
+                <option value="">Select a user</option>
+              </select>
+            </label>
+            <label>
+              <span>Course</span>
+              <input id="session-course" type="text" placeholder="Data Structures" required />
+            </label>
+            <label>
+              <span>Topic</span>
+              <input id="session-topic" type="text" placeholder="Arrays and Linked Lists" required />
+            </label>
+            <label>
+              <span>Activity Type</span>
+              <select id="session-activity" required>
+                <option value="video">Video</option>
+                <option value="quiz">Quiz</option>
+                <option value="reading">Reading</option>
+                <option value="practice">Practice</option>
+              </select>
+            </label>
+            <button type="submit" class="button button-primary">Start Session</button>
+          </form>
+          <div class="session-live">
+            <div>
+              <span class="live-label">Active Session</span>
+              <strong id="active-session-text">No session running</strong>
+            </div>
+            <button id="end-session-button" class="button button-secondary" disabled>End Session</button>
+          </div>
+        </section>
+
+        <section class="panel panel-analytics">
+          <div class="section-heading split">
+            <div>
+              <p class="eyebrow">Analytics</p>
+              <h2>Learning performance snapshot</h2>
+            </div>
+            <div class="analytics-picker">
+              <label for="analytics-user">View learner</label>
+              <select id="analytics-user">
+                <option value="">Select a user</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="metric-grid">
+            <article class="metric-card accent-sand">
+              <span>Total learning</span>
+              <strong id="metric-total">0 min</strong>
+            </article>
+            <article class="metric-card accent-blue">
+              <span>Average session</span>
+              <strong id="metric-average">0 min</strong>
+            </article>
+            <article class="metric-card accent-green">
+              <span>Productivity score</span>
+              <strong id="metric-productivity">0</strong>
+            </article>
+            <article class="metric-card accent-red">
+              <span>Completed sessions</span>
+              <strong id="metric-sessions">0</strong>
+            </article>
+          </div>
+
+          <div class="insight-strip">
+            <article>
+              <span>Study streak</span>
+              <strong id="metric-streak">0 days</strong>
+            </article>
+            <article>
+              <span>Top topic</span>
+              <strong id="metric-top-topic">No data</strong>
+            </article>
+            <article>
+              <span>Recommendation</span>
+              <strong id="metric-recommendation">Start a session to unlock insights.</strong>
+            </article>
+          </div>
+
+          <div class="chart-grid">
+            <section class="chart-card">
+              <div class="chart-head">
+                <h3>Topic Breakdown</h3>
+                <span>Minutes per topic</span>
+              </div>
+              <div id="topic-breakdown" class="bar-list empty-state">No analytics yet.</div>
+            </section>
+            <section class="chart-card">
+              <div class="chart-head">
+                <h3>Course Breakdown</h3>
+                <span>Minutes per course</span>
+              </div>
+              <div id="course-breakdown" class="bar-list empty-state">No analytics yet.</div>
+            </section>
+          </div>
+        </section>
+
+        <section class="panel panel-table">
+          <div class="section-heading">
+            <p class="eyebrow">Timeline</p>
+            <h2>Recent learning sessions</h2>
+          </div>
+          <div id="session-list" class="session-list empty-state">No sessions tracked yet.</div>
+        </section>
+      </main>
+    </div>
+
+    <div id="toast" class="toast" hidden></div>
+    <script src="/static/app.js"></script>
+  </body>
+</html>
